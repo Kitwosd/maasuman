@@ -1,0 +1,122 @@
+{% extends "app2/base.html" %}
+{%load static%}
+{% block title %}
+UserHome
+{% endblock%}
+{% block body%}
+
+         <!-- main -->
+         <main class="main-content-wrapper">
+            <!-- container -->
+            <div class="container">
+               <!-- row -->
+               <div class="row mb-8">
+                  <div class="col-md-12">
+                     <div class="d-md-flex justify-content-between align-items-center">
+                        <!-- page header -->
+                        <div>
+                           <h2 class="page-title">{% if instance %}Edit UserHome{% else %}Add UserHome{% endif %}</h2>
+                     
+                        </div>
+                        <div>
+                           <a href="{% url 'app2:index' %}" class="btn btn-light">Back to Homepage</a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-lg-12 col-12">
+                     <!-- card -->
+                     <div class="card mb-6 shadow border-0">
+                        <!-- card body -->
+                        <div class="card-body p-6">
+                           <form method="post" enctype="multipart/form-data" action="{% if instance %}{% url 'app2:edit_UserHome'  instance.id %}{% else %}{% url 'app2:add_UserHome' %}{% endif %}">
+
+                              {% csrf_token %}
+             
+
+                              {% if messages %}
+                              {% for msg in messages %}
+                                  <div class="alert alert-{{ msg.tags }} alert-dismissible text-bg-{{ msg.tags }} border-0 fade show" role="alert">
+                                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                                      <strong>{% if msg.tags == 'success' %}Success{% elif msg.tags == 'warning' %}Warning{% endif %} - </strong>{{ msg.message }}
+                                  </div>
+                              {% endfor %}
+                          {% endif %}
+
+                           <div class="row">
+                              <!-- input -->
+                              <div class="col-xl-6">
+                              
+                              <div class="mb-3">
+                                 <label class="form-label">User</label>
+                              
+                                 <input type="text" name="{{ form.user.name }}" id="{{ form.user.id_for_label }}" value="{{user_info.name}}" disabled class="form-control" required >
+                                 {% comment %} <input type="text" name="{{ form.user.name }}" id="{{ form.user.id_for_label }}" value="{{user_info.name}}" class="form-control" disabled required placeholder="Enter user" > {% endcomment %}
+
+                              </div>
+
+                        
+                              <div class="mb-3">
+                                <label class="form-label">Fullname</label>
+                                <input type="text" name="{{ form.fullName.name }}" id="{{ form.fullName.id_for_label }}" class="form-control" 
+                                value="{% if instance %}{{ instance.fullName }}{% endif %}" placeholder="Enter fullName">                            
+                               </div>
+
+                               <div class="mb-3">
+                                 <label class="form-label">Location</label>
+                                 <input type="text" name="{{ form.location.name }}" id="{{ form.location.id_for_label }}" class="form-control" 
+                                 value="{% if instance %}{{ instance.location }}{% endif %}" placeholder="Enter location">                            
+                                </div>
+                            </div>
+                              
+     
+                            <div class="col-xl-6">
+                        
+                             
+    
+                                   <div class="mb-3">
+                                    <label class="form-label">Landmark</label>
+                                    <input type="text" name="{{ form.landMark.name }}" id="{{ form.landMark.id_for_label }}" class="form-control" 
+                                    value="{% if instance %}{{ instance.landMark }}{% endif %}" placeholder="Enter landMark">                            
+                                   </div>
+                                   <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="number" name="{{ form.phoneNo.name }}" id="{{ form.phoneNo.id_for_label }}" class="form-control" 
+                                    value="{% if instance %}{{ instance.phoneNo }}{% endif %}" placeholder="Enter phoneNo">                            
+                                   </div>
+                                   <div class="mb-3">
+                                    <label class="form-label">Alternate Phone</label>
+                                    <input type="number" name="{{ form.altPhoneNo.name }}" id="{{ form.altPhoneNo.id_for_label }}" class="form-control" 
+                                    value="{% if instance %}{{ instance.altPhoneNo }}{% endif %}" placeholder="Enter altPhoneNo">                            
+                                   </div>
+    
+                              <!-- input -->
+                          
+                            </div>
+
+                              <div class="col-lg-12">
+                                 {% if instance %}
+                                 <button type="submit" class="btn btn-primary">Update</button>
+                             {% else %}
+                                 <button type="submit" class="btn btn-primary">Add</button>
+                             {% endif %}
+                                
+                            </div>
+                           </div>
+                           </form>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+
+
+    
+
+
+
+ 
+   {%endblock%}

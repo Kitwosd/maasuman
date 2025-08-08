@@ -1,0 +1,238 @@
+{% extends "app2/base.html" %}
+{%load static%}
+
+{% block title %}
+Welcome to Masuman Home Page
+{% endblock%}
+{% block body%}
+<style>
+   .blur-overlay {
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background-image: url({% static 'app2/assets/images/meat1.jpg' %});
+       background-repeat: no-repeat;
+       background-size: cover;
+       background-position: right;
+       z-index: -1;
+   }
+</style>
+<style>
+   h1 {
+     color: white;
+     text-align: center;
+     font-weight: bold;
+     position: relative;
+     z-index: 1;
+     text-shadow: 2px 2px 4px rgba(0, 0, 0, 1); /* Adjust the values as needed */
+   }
+ </style>
+
+	<!-- Google font -->
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,900" rel="stylesheet">
+
+	<!-- Custom stlylesheet -->
+	<link type="text/css" rel="stylesheet" href="{% static 'app2/style.css'%}" />
+            <!-- main wrapper -->
+            <main class="main-content-wrapper">
+               <section class="container">
+                  <!-- row -->
+                  <div class="row mb-8">
+                     <div class="col-md-12">
+                        <!-- card -->
+                        <div
+                           class="card bg-light border-0 rounded-4">
+                     {% comment %} <div class="card-body p-lg-12" style="background-image: url({% static 'app2/assets/images/butchery.jpg'%});  background-repeat: no-repeat; background-size: cover; background-position: right">
+
+                              
+                             
+                              <h1 style="color: white; text-align: center; font-weight: 800px;">Welcome back! Masuman</h1>
+                              <div class="text-center">
+                                 {% if request.user.is_admin %}
+                                     <a href="{% url 'app2:add_Product' %}" class="btn btn-primary">Create Product</a>
+                                 {% endif %}
+                             </div> 
+                           </div>  {% endcomment %}
+                           {% comment %} <div class="card-body p-lg-12" style="background-image: url({% static 'app2/assets/images/meat1.jpg' %}); background-repeat: no-repeat; background-size: cover; background-position: right; position: relative;"> {% endcomment %}
+                              {% comment %} <div class="card-body p-lg-12" style="background-image: url({% static 'app2/assets/images/meat1.jpg' %}); background-repeat: no-repeat; background-size: cover; background-position: right; position: relative;"> {% endcomment %}
+                                 <div class="card-body p-lg-12" style="background-image: url({% static 'app2/assets/images/butchery.jpg'%});  background-repeat: no-repeat; background-size: cover; background-position: right">
+
+                              <!-- Blur overlay -->
+                              <div class="blur-overlay"></div>
+                          
+                              <h1 >Welcome back! Masuman</h1>
+                              
+                              <div class="text-center" style="position: relative; z-index: 1;">
+                                  {% if request.user.is_admin %}
+                                      <a href="{% url 'app2:add_Product' %}" class="btn btn-primary">Add Product</a>
+                                  {% endif %}
+                              </div>
+                          
+                          </div>
+                          
+                        </div>
+                     </div>
+                  </div>
+                  <!-- table -->
+             
+                  <!-- row -->
+                  <div class="row">
+                     <div class="col-xl-12 col-lg-12 col-md-12 col-12 mb-6">
+                        <div class="card h-100 card-lg">
+                           <!-- heading -->
+                           <div class="p-6">
+                              <h3 class="mb-0 fs-5">Recent Order</h3>
+                           </div>
+                           <div class="card-body p-0">
+                              <!-- table -->
+                              <div class="table-responsive">
+                                 <table class="table table-centered table-borderless text-nowrap table-hover">
+                                    <thead class="bg-light">
+
+
+                                       <tr>
+                                          <th>SN</th>
+                                           <th>Order No.</th>
+                                           <th>User</th>
+                                           <th>Order Date</th>
+                     
+                     
+                                           <th>TotalPrice</th>
+                     
+                     
+                                           <th>Agent</th>
+                                           <th>Order_status</th>
+                                      
+                                          <th>Action</th>
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+
+
+                                       {% for item in orders %}
+      
+                                       
+                                    
+                                    <tr>
+                                       <td><a href="{% url 'app2:OrderDetail' item.id%}" style="color: black; " title="order detail"> {{forloop.counter}}</a></td>
+                                       <td>  <a href="{% url 'app2:OrderDetail' item.id%}" style="color: black;"title="order detail" > {{item.id}} </a></td>
+                                      <td><a href="{% url 'app2:OrderDetail' item.id%}" style="color: black;" title="order detail"> {{item.user}}</a></td>
+                                      <td><a href="{% url 'app2:OrderDetail' item.id%}" style="color: black;" title="order detail"> {{ item.created|date:"M. d, Y" }}</a></td>
+
+                
+                                      <td><a href="{% url 'app2:OrderDetail' item.id%}"  style="color: black;" title="order detail"> {{item.totalPrice}}</a></td>
+                 
+                                     <td>  
+                                       <form method="post" action="{% url 'app2:update_order_list' item.id %}">
+                                          {% csrf_token %}
+                                          <input type="hidden" name="id" value="{{ item.orders.id }}">
+                                          
+                                        {% comment %} <select onchange="form.submit()" name="agent" class="rounded form-control" readonly >
+                                             {% if request.user.is_delivery_agent%}
+                                                <option value="{{ request.user.id }}" selected  >{{ request.user.name }}</option>
+
+                                             {%else%}
+                                                {% for user in agent %}
+                                                
+                                                   <option value="{{ user.id }}" {% if user.id == item.agent.id %}selected {% endif %} >{{ user.name }}</option>
+                                                {% endfor %}
+                                             {%endif%}
+                                         
+                                         </select> {% endcomment %}
+                                         <select onchange="form.submit()" name="agent" class="rounded form-control" readonly >
+                                          {% if request.user.is_delivery_agent%}
+                                             <option value="{{ request.user.id }}" selected  >{{ request.user.name }}</option>
+
+                                          {%else%}
+                                          <option value="" selected disabled>---Select Agent---</option>
+
+                                             {% for user in agent %}
+                                             {% if user.id == item.agent.id %}
+                                                <option value="{{ user.id }}" {% if user.id == item.agent.id %}selected {% endif %} >{{ user.name }}</option>
+                                             {% endif %}
+                                             <option value="{{ user.id }}"  >{{ user.name }}</option>
+
+                                                {% endfor %}
+                                          {%endif%}
+                                      
+                                      </select>
+
+                                          {% comment %} <select onchange="form.submit()" name="agent" class="rounded form-control" readonly style="display: {{item.agent}};">
+
+                                             {% for user in agent %}
+                                                 <option value="{{ user.id }}" {% if user.id == item.agent.id %}selected {% endif %}  {% if user.id != item.agent.id  %}disabled {% endif %}>{{ user.name }}</option>
+                                             {% endfor %}
+                                         
+                                         </select> {% endcomment %}
+                               </td> 
+                                      <td>
+                               
+                                       
+                                       <input type="hidden" name="id" value="{{ item.orders.id }}">
+                                       <select onchange="form.submit()" name="order_status" class="rounded form-control" {% if item.order_status == 'delivered' and request.user.is_delivery_agent %}disabled{% endif %}>
+                                         {%if request.user.is_admin %}<option value="pending" {% if item.order_status == 'pending' %}selected{% endif %} {% if item.order_status == 'on_delivery' %}disabled{% endif%}{% if item.order_status == 'accept' %} disabled {% endif %}{% if item.order_status == 'delivered' %}disabled{% endif %}>Pending</option>{%endif%}
+                                         <option value="accept" {% if item.order_status == 'accept' %} selected {% endif %} {% if item.order_status == 'on_delivery' %}disabled{% endif%} {% if item.order_status == 'delivered' %}disabled{% endif %} > Accept</option>
+                                         <option value="on_delivery" {% if item.order_status == 'on_delivery' %}selected{% endif %} {% if item.order_status == 'delivered' %}disabled{% endif %}>On_delivery</option>
+                                         <option value="delivered" {% if item.order_status == 'delivered' %}selected{% endif %}>Delivered</option>
+                                         
+                                       </select>
+                                       </form>
+
+                                      </td>
+                                  
+   
+                                         <td>
+   
+                                           {% comment %} <a href="{% url 'app2:invoice' item.id%}" target="_blank" class="btn btn-success">View</a> {% endcomment %}
+                                           <div class="dropdown">
+                                             <a href="#" class="text-reset" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="feather-icon icon-more-vertical fs-5"></i>
+                                             </a>
+                                             <ul class="dropdown-menu">
+                                               {% comment %} {%if request.user.is_admin %}   <li>
+                                                   <button class="dropdown-item"  type="button"  data-bs-toggle="modal" data-bs-target="#exampleModal{{item.id}}">
+                                                      <i class="bi bi-trash me-3"></i>
+                                                      Delete
+                                                   </button>
+                                                </li>{%endif%} {% endcomment %}
+                                              <li>
+                                                   <a class="dropdown-item" href="{% url 'app2:invoice' item.id%}" target="_blank">
+                                                      <i class="bi bi-pencil-square me-3"></i>
+                                                      View
+                                                   </a>
+                                                </li> 
+   
+                                                <li>
+                                                   <a class="dropdown-item" href="{% url 'app2:OrderDetail' item.id%}">
+                                                      <i class="bi bi-pencil-square me-3"></i>
+                                                      Order Detail
+                                                   </a>
+                                                </li> 
+                                             </ul>
+                                          </div>
+                                         </td>
+                   
+                                       </tr>
+                                       {%endfor%}
+   
+                                
+   
+   
+                                     </tbody>
+                                
+
+
+                                 </table>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </section>
+            </main>
+         </div>
+      </div>
+
+    {% endblock%}

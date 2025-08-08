@@ -1,0 +1,146 @@
+
+       
+       {% extends "app2/base.html" %}
+       {%load static%}
+       {% block title %}
+       CartItem 
+       {% endblock%}
+       
+       
+       {% block body%}
+       <!-- main wrapper -->
+         <main class="main-content-wrapper">
+            <div class="container">
+               <!-- row -->
+               <div class="row mb-8">
+                  <div class="col-md-12">
+                     <!-- page header -->
+                     <div>
+                        <h2>CartItem </h2>
+                    
+                     </div>
+                  </div>
+               </div>
+               <!-- row -->
+               <div class="row">
+                  <div class="col-xl-12 col-12 mb-5">
+                     <!-- card -->
+                     <div class="card h-100 card-lg">
+                      
+                        <!-- card body -->
+                        <div class="card-body p-0">
+                           <!-- table responsive -->
+                           <div class="table-responsive">
+                              <table class="table table-centered table-hover text-nowrap table-borderless mb-0 table-with-checkbox">
+                                 <thead class="bg-light">
+                                    <tr>
+                                       <th>Id </th>
+                                       <th>User</th>
+                                       <th>Product</th>
+                                       <th>Quantity</th>
+                                       <th>Message</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for item in details %}
+                                    <tr>
+                                       <td>
+                                      
+                                          {{forloop.counter}}
+                                       </td>
+              
+
+                                       <td>{{item.cart.customer}}</td>
+
+                                       <td>{{item.product}}</td>
+                                   
+                                       <td>{{item.quantity}}</td>
+                                       
+                                       <td>{{item.message}}</td>
+                                       
+
+
+  
+                                       
+                                    </tr>
+                                    {%endfor%}
+                          
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     
+                        <div class="border-top d-md-flex justify-content-between align-items-center p-6">
+                            <span>Showing {{ details.start_index }} to {{ details.end_index }} of {{ details.paginator.count }} entries</span>
+                            <nav class="mt-2 mt-md-0">
+                                <ul class="pagination mb-0">
+                                    {% if details.has_previous %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ details.previous_page_number }}">Previous</a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled">
+                                            <span class="page-link">Previous</span>
+                                        </li>
+                                    {% endif %}
+                        
+                                    {% for num in details.paginator.page_range %}
+                                        {% if num == details.number %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ num }}</span>
+                                            </li>
+                                        {% else %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+                        
+                                    {% if details.has_next %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ details.next_page_number }}">Next</a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled">
+                                            <span class="page-link">Next</span>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                        
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+   
+
+
+   {% comment %} {% for item in details %}
+<div class="modal fade" id="exampleModal{{item.cart_item_id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title" id="exampleModalLabel">Delete?</h5>
+         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+       </div>
+       <div class="modal-body">
+         Are you sure you want to delete this #{{ item.name }}
+       
+       </div>
+       <div class="modal-footer">
+         <form method="post" action="{% url 'app2:CartItemdelete' item.cart_item_id %}">
+            {% csrf_token %}
+       
+       
+         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+         <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+       </div>
+     </div>
+   </div>
+ </div>
+ {%endfor %} {% endcomment %}
+{%endblock%}

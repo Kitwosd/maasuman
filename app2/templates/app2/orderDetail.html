@@ -1,0 +1,181 @@
+
+       
+       {% extends "app2/base.html" %}
+       {%load static%}
+       {% block title %}
+        OrderDetails 
+       {% endblock%}
+       
+       
+       {% block body%}
+
+
+         <main class="main-content-wrapper">
+            <!-- container -->
+            <div class="container">
+               <!-- row -->
+               <div class="row mb-8">
+                  <div class="col-md-12">
+                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+                        <div>
+                           <!-- page header -->
+                           <h2>Order Detail</h2>
+                           <!-- breacrumb -->
+                           {% comment %} <nav aria-label="breadcrumb">
+                              <ol class="breadcrumb mb-0">
+                                 <li class="breadcrumb-item"><a href="#" class="text-inherit">Dashboard</a></li>
+                                 <li class="breadcrumb-item active" aria-current="page">Order Single</li>
+                              </ol>
+                           </nav> {% endcomment %}
+                        </div>
+                        <!-- button -->
+                        <div>
+                           <a href="{% url 'app2:order_list' %}" class="btn btn-light">Back to Order List</a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <!-- row -->
+               <div class="row">
+                  <div class="col-xl-12 col-12 mb-5">
+                     <!-- card -->
+                     <div class="card h-100 card-lg">
+                        <div class="card-body p-6">
+                           <div class="d-md-flex justify-content-between">
+                              <div class="d-flex align-items-center mb-2 mb-md-0">
+                                 <h2 class="mb-0">Order ID: #{{order.id}}</h2>
+                                 <span class="badge bg-light-warning text-dark-warning ms-2">{{order.order_status}}</span>
+                              </div>
+                              <!-- select option -->
+                              {% comment %} <div class="d-md-flex">
+                                 <div class="mb-2 mb-md-0">
+                                    <select class="form-select">
+                                       <option selected>Status</option>
+                                       <option value="Success">Success</option>
+                                       <option value="Pending">Pending</option>
+                                       <option value="Cancel">Cancel</option>
+                                    </select>
+                                 </div>
+                                 <!-- button -->
+                                 <div class="ms-md-3">
+                                    <a href="#" class="btn btn-primary">Save</a>
+                                    <a href="#" class="btn btn-secondary">Download Invoice</a>
+                                 </div>
+                              </div> {% endcomment %}
+                           </div>
+                           <div class="mt-8">
+                              <div class="row">
+                                 <!-- address -->
+                                 <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="mb-6">
+                                       <h6>Customer Details</h6>
+                                       <p class="mb-1 lh-lg">
+                                          Name: {{order.user}}
+                                          <br />
+                                          Email: {{order.user.email}}
+                                          <br />
+                                          Phone No: {{order.user.phone_No}}
+                                       </p>
+                                       {% comment %} <a href="#">View Profile</a> {% endcomment %}
+                                    </div>
+                                 </div>
+                                 <!-- address -->
+                                 <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="mb-6">
+                                       <h6>Shipping Address</h6>
+                                       <p class="mb-1 lh-lg">
+                                          Fullname: {{Shipping.fullname}}
+                                          <br />
+                                          Location: {{Shipping.location}}
+                                          <br />
+                                          Contact No.: {{Shipping.landmark}}
+                                      
+                                       </p>
+                                    </div>
+                                 </div>
+                                 <!-- address -->
+                                 <div class="col-lg-4 col-md-4 col-12">
+                                    <div class="mb-6">
+                                       <h6>Order Details</h6>
+                                       <p class="mb-1 lh-lg">
+                                          Order ID:
+                                          <span class="text-dark">{{order.id}}</span>
+                                          <br />
+                                          Order Date:
+                                          <span class="text-dark">{{order.created}}</span>
+                                          <br />
+                                          Order Total:
+                                          <span class="text-dark">Rs {{order.totalPrice}}</span>
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="row">
+                           <div class="col-12">
+                              <div class="table-responsive">
+                                 <table class="table table-centered table-hover text-nowrap table-borderless mb-0 table-with-checkbox">
+                                    <thead class="bg-light">
+                                       <tr>
+                                      
+                                          <th>Order</th>
+                                          <th>FullName</th>
+                                          <th>Location</th>
+                                          <th>Landmark</th>
+                                          <th>Phone</th>
+                                          <th>AlternativeNumber</th>
+                                         
+                                       </tr>
+                                    </thead>
+                                    <tbody>
+                                 
+                                       <tr>
+                                         
+                 
+   
+                                          <td>{{Shipping.order}}</td>
+   
+                                          <td>{{Shipping.fullname}}</td>
+                                      
+                                          <td>{{Shipping.location}}</td>
+                                          
+                                          <td>{{Shipping.landmark}}</td>
+                                          <td>{{Shipping.phoneNumber}}</td>
+                                          <td>{{Shipping.alternativeNo}}</td>
+   
+     
+                                       </tr>
+                                     
+                             
+                                    </tbody>
+                                   
+   
+   
+                                 </table>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="card-body p-6">
+                           <div class="row">
+                              <div class="col-md-6 mb-4 mb-lg-0">
+                                 <h6>Payment Info</h6>
+                                 <span>{{order.payment_method}}</span>
+                              </div>
+                              {% comment %} <div class="col-md-6">
+                                 <h5>Notes</h5>
+                                 <textarea class="form-control mb-3" rows="3" placeholder="Write note for order"></textarea>
+                                 <a href="#" class="btn btn-primary">Save Notes</a>
+                              </div> {% endcomment %}
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+
+
+
+{%endblock%}

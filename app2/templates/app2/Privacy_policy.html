@@ -1,0 +1,148 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta content="Codescandy" name="author">
+      <title>Masuman |Privacy Policy</title>
+      <!-- Favicon icon-->
+<link rel="shortcut icon" type="image/x-icon" href="{{company.logo.url}}">
+<!-- Libs CSS -->
+<link href="{% static 'app2/assets/libs/bootstrap-icons/font/bootstrap-icons.min.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/feather-webfont/dist/feather-icons.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.css'%}" rel="stylesheet">
+<!-- Theme CSS -->
+<link rel="stylesheet" href="{% static 'app2/assets/css/theme.min.css'%}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+   window.dataLayer = window.dataLayer || [];
+   function gtag() {
+      dataLayer.push(arguments);
+   }
+   gtag("js", new Date());
+   gtag("config", "G-M8S4MT3EYG");
+</script>
+<link href="{% static 'app2/assets/libs/dropzone/dist/min/dropzone.min.css'%}" rel="stylesheet" />
+<!-- Favicon icon-->
+<link rel="shortcut icon" type="image/x-icon" href="{{company.logo.url}}">
+<!-- Libs CSS -->
+<link href="{% static 'app2/assets/libs/bootstrap-icons/font/bootstrap-icons.min.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/feather-webfont/dist/feather-icons.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.css'%}" rel="stylesheet">
+<!-- Theme CSS -->
+<link rel="stylesheet" href="{% static 'app2/assets/css/theme.min.css'%}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+{% block body%}
+{% comment %} <style>
+   .custom-class {
+      background-color: #F0F0F0;
+      padding: 10px;
+      border-radius: 5px;
+  }
+  .custom-input-style {
+      border: 1px solid #ccc;
+      padding: 5px;
+      border-radius: 3px;
+  }
+</style> {% endcomment %}
+<style>
+   #id_category {
+      width: 100%; /* Example: Make the dropdown full width */
+      padding: 8px;
+      border: 1px solid #CED4DA;
+      border-radius: 4px;
+      box-sizing: border-box;
+  }
+</style>
+         <!-- main -->
+         <main class="main">
+            <!-- container -->
+            <div class="container">
+               <!-- row -->
+               <div class="row mb-8">
+                  <div class="col-md-12">
+                     <div class="d-md-flex justify-content-between align-items-center">
+                        <!-- page header -->
+                        <div>
+                            <br>
+                           <h2 class="page-title">Maasu Man Privacy Policy</h2>
+                           <!-- breacrumb -->
+                           {% comment %} <nav aria-label="breadcrumb">
+                              <ol class="breadcrumb mb-0">
+                                 <li class="breadcrumb-item"><a href="#" class="">Dashboard</a></li>
+                                 <li class="breadcrumb-item"><a href="#" class="">Categories</a></li>
+                                 <li class="breadcrumb-item active" aria-current="page">Add New Category</li>
+                              </ol>
+                           </nav> {% endcomment %}
+                        </div>
+                        <div>
+                           {% comment %} <a href="{% url 'app2:Product' %}" class="btn btn-light">Back to Product</a> {% endcomment %}
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-lg-12 col-12">
+                     <!-- card -->
+                     <div class="card mb-6 shadow border-0">
+                        <!-- card body -->
+                        <div class="card-body p-6">
+                           <form method="#" enctype="multipart/form-data" >
+                           {{company.privacy_policy|safe}}
+                           </form>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+      <style>
+         #imageContainer {
+             max-width: 100%;
+             max-height: 80%;
+             border: 1px solid #ccc;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             overflow: hidden;
+         }
+         #imagePreview {
+             max-width: 100%;
+             max-height: 100%;
+         }
+     </style>
+     <script>
+      function showPreview(input) {
+          if (input.files && input.files[0]) {
+              var reader = new FileReader();
+              reader.onload = function(e) {
+                  document.getElementById('imagePreview').src = e.target.result;
+              };
+              reader.readAsDataURL(input.files[0]);
+          }
+      }
+  </script>
+ <!-- Libs JS -->
+<!-- <script src="{% static 'app2/assets/libs/jquery/dist/jquery.min.js'%}"></script> -->
+<script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+<script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+<!-- Theme JS -->
+<script src="{% static 'app2/assets/js/theme.min.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/apexcharts/dist/apexcharts.min.js'%}"></script>
+      <script src="{% static 'app2/assets/js/vendors/chart.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/flatpickr/dist/flatpickr.min.js'%}"></script>
+      <!-- Libs JS -->
+ <!-- <script src="{% static 'app2/assets/libs/jquery/dist/jquery.min.js'%}"></script> -->
+ <script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+ <script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+ <!-- Theme JS -->
+ <script src="{% static 'app2/assets/js/theme.min.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/quill/dist/quill.min.js'%}"></script>
+      <script src="{% static 'app2/assets/js/vendors/editor.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/dropzone/dist/min/dropzone.min.js'%}"></script>
+     <script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+   {%endblock%}

@@ -1,0 +1,631 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- Required meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta content="Codescandy" name="author">
+      <title>Maasuman |{% block title%} {% endblock%}</title>
+      <!-- Favicon icon-->
+<link rel="shortcut icon" type="image/x-icon" href="{{company.logo.url}}">
+
+
+<!-- Libs CSS -->
+<link href="{% static 'app2/assets/libs/bootstrap-icons/font/bootstrap-icons.min.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/feather-webfont/dist/feather-icons.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.css'%}" rel="stylesheet">
+
+
+<!-- Theme CSS -->
+<link rel="stylesheet" href="{% static 'app2/assets/css/theme.min.css'%}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+   window.dataLayer = window.dataLayer || [];
+   function gtag() {
+      dataLayer.push(arguments);
+   }
+   gtag("js", new Date());
+
+   gtag("config", "G-M8S4MT3EYG");
+</script>
+
+
+
+
+<link href="{% static 'app2/assets/libs/dropzone/dist/min/dropzone.min.css'%}" rel="stylesheet" />
+<!-- Favicon icon-->
+<link rel="shortcut icon" type="image/x-icon" href="{{company.logo.url}}">
+
+
+<!-- Libs CSS -->
+<link href="{% static 'app2/assets/libs/bootstrap-icons/font/bootstrap-icons.min.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/feather-webfont/dist/feather-icons.css'%}" rel="stylesheet">
+<link href="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.css'%}" rel="stylesheet">
+
+
+<!-- Theme CSS -->
+<link rel="stylesheet" href="{% static 'app2/assets/css/theme.min.css'%}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+dataLayer.push(arguments);
+}
+gtag("js", new Date());
+
+gtag("config", "G-M8S4MT3EYG");
+</script>
+   </head>
+
+   <body>
+      <!-- main -->
+      <div>
+         <!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass">
+	<div class="container-fluid">
+		<div class="d-flex justify-content-between align-items-center w-100">
+			<div class="d-flex align-items-center">
+				<a class="text-inherit d-block d-xl-none me-4" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+					<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-text-indent-right" viewBox="0 0 16 16">
+						<path
+							d="M2 3.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5zm10.646 2.146a.5.5 0 0 1 .708.708L11.707 8l1.647 1.646a.5.5 0 0 1-.708.708l-2-2a.5.5 0 0 1 0-.708l2-2zM2 6.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"
+						/>
+					</svg>
+				</a>
+
+				{% comment %} <form role="search">
+					<input class="form-control" type="search" placeholder="Search" aria-label="Search" />
+				</form> {% endcomment %}
+			</div>
+			<div>
+				<ul class="list-unstyled d-flex align-items-center mb-0 ms-5 ms-lg-0">
+				
+					<li class="dropdown ms-4">
+						<a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<img src="{% static 'app2/assets/images/profile.jpg'%}" alt="" class="avatar avatar-md rounded-circle" />
+						</a>
+
+						<div class="dropdown-menu dropdown-menu-end p-0">
+							<div class="lh-1 px-5 py-4 border-bottom">
+								<h5 class="mb-1 h6">Masuman </h5>
+								<small>{{company.email}}</small>
+							</div>
+
+							{% comment %} <ul class="list-unstyled px-2 py-3">
+								<li>
+									<a class="dropdown-item" href="#!">Home</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="#!">Profile</a>
+								</li>
+
+								<li>
+									<a class="dropdown-item" href="#!">Settings</a>
+								</li>
+							</ul> {% endcomment %}
+							<div class="border-top px-5 py-3">
+							    <a href="{% url 'app2:change_password'%}">Change Password</a>
+							</div>
+							<div class="border-top px-5 py-3">
+								<a href="{% url 'app2:logout' %}">Log Out</a>
+							</div>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</nav>
+
+
+         <div class="main-wrapper">
+            <!-- navbar vertical -->
+            <!-- navbar -->
+<nav class="navbar-vertical-nav d-none d-xl-block">
+	<div class="navbar-vertical">
+		<div class="px-4 py-5">
+			<a href="{% url 'app2:index' %}" class="navbar-brand">
+				<img class="img-fluid text-center" src="{{company.logo.url}}" style="height:100px;" alt="" />
+			</a>
+		</div>
+		<div class="navbar-vertical-content flex-grow-1" data-simplebar="">
+			<ul class="navbar-nav flex-column" id="sideNavbar">
+				<li class="nav-item">
+					<a class="nav-link  active " href="{% url 'app2:index' %}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-house"></i></span>
+							<span class="nav-link-text">Dashboard</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item mt-6 mb-3">
+					<span class="nav-label">Masuman</span>
+				</li>
+				{%if request.user.is_admin%}
+			
+				<li class="nav-item">
+					<a class="nav-link" href="{% url 'app2:Category' %}" title="Categories">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-list-task"></i></span>
+							<span class="nav-link-text">Categories</span>
+						</div>
+					</a>
+				</li>
+				
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Product' %}" title="Product">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-cart"></i></span>
+							<span class="nav-link-text">Products</span>
+						</div>
+					</a>
+				</li>
+					<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Slider' %}" title="slider">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-card-image"></i></span>
+							<span class="nav-link-text">Slider</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+                    <a class="nav-link " href="{% url 'app2:PaymentMetod' %}"title="User">
+                        <div class="d-flex align-items-center">
+                            <span class="nav-link-icon"><i class="bi bi-credit-card-2-back"></i></span>
+                            <span class="nav-link-text">Payment Method</span>
+                        </div>
+                    </a>
+                </li>
+				{% endif%}
+				<li class="nav-item">
+					<a
+						class="nav-link  collapsed "
+						href="#"
+						data-bs-toggle="collapse"
+						data-bs-target="#navCategoriesOrders"
+						aria-expanded="false"
+						aria-controls="navCategoriesOrders"
+					>
+						<div class="d-flex align-items-center"title="Orders">
+							<span class="nav-link-icon"><i class="bi bi-bag"></i></span>
+							<span class="nav-link-text">Orders</span>
+						</div>
+					</a>
+					<div id="navCategoriesOrders" class="collapse " data-bs-parent="#sideNavbar" >
+						<ul class="nav flex-column">
+							<li class="nav-item" title="Actve order">
+								<a class="nav-link " href="{% url 'app2:active_order_list' %}"> Active Order List</a>
+							</li>
+							<li class="nav-item" title="All Order">
+								<a class="nav-link " href="{% url 'app2:order_list' %}">Delivered Order List</a>
+							</li>
+							
+						</ul>
+					</div>
+				</li>
+				{%if request.user.is_admin%}
+ <li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:DeliveryAgent' %}"title="DeliveryAgent">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-people"></i></span>
+							<span class="nav-link-text">DeliveryAgent</span>
+						</div>
+					</a>
+				</li>
+
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Wholeseller' %}"title="Wholeseller">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-newspaper"></i></span>
+							<span class="nav-link-text">Wholeseller</span>
+						</div>
+					</a>
+				</li>
+
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:User' %}"title="User">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-people"></i></span>
+							<span class="nav-link-text">Users</span>
+						</div>
+					</a>
+				</li>
+
+								{% comment %}
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:UserHome' %}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-people"></i></span>
+							<span class="nav-link-text">UserHome</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:ShippingDetails' %}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-star"></i></span>
+							<span class="nav-link-text">ShippingDetails</span>
+						</div>
+					</a>
+				</li> {% endcomment %}
+
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:ContactDetail' %}"title="ContactDetail">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-shop"></i></span>
+							<span class="nav-link-text">ContactDetail</span>
+						</div>
+					</a>
+				</li>
+				
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:privacy_policy' %}"title="Privacy Policy">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-star"></i></span>
+							<span class="nav-link-text">Privacy Policy</span>
+						</div>
+					</a>
+				</li>
+				{%endif%}
+
+				<!-- Nav item -->
+			
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<nav class="navbar-vertical-nav offcanvas offcanvas-start navbar-offcanvac" tabindex="-1" id="offcanvasExample">
+	<div class="navbar-vertical">
+		<div class="px-4 py-5 d-flex justify-content-between align-items-center">
+			<a href="{% url 'app2:index' %}" class="navbar-brand">
+				<img src="{{company.logo.url}}" class="img-fluid text-center" style="height:50px;" alt="logo" />
+			</a>
+			<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="navbar-vertical-content flex-grow-1" data-simplebar="">
+			<ul class="navbar-nav flex-column">
+				<li class="nav-item">
+					<a class="nav-link  active " href="{% static 'app2/dashboard/index.html'%}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-house"></i></span>
+							<span>Dashboard</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item mt-6 mb-3">
+					<span class="nav-label">Masuman</span>
+				</li>
+				{%if request.user.is_admin%}
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Category' %}" title="Category">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-list-task"></i></span>
+							<span class="nav-link-text">Categories</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Product' %}" title="Product">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-cart"></i></span>
+							<span class="nav-link-text">Products</span>
+						</div>
+					</a>
+				</li>
+				
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Slider' %}" title="slider">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-card-image"></i></span>
+							<span class="nav-link-text">Slider</span>
+						</div>
+					</a>
+				</li>
+				
+				<li class="nav-item">
+                    <a class="nav-link " href="{% url 'app2:PaymentMetod' %}"title="User">
+                        <div class="d-flex align-items-center">
+                            <span class="nav-link-icon"><i class="bi bi-credit-card-2-back"></i></span>
+                            <span class="nav-link-text">Payment Method</span>
+                        </div>
+                    </a>
+                </li>
+				
+				{%endif%}
+				<li class="nav-item">
+					<a class="nav-link  collapsed " href="#" data-bs-toggle="collapse" data-bs-target="#navOrders" aria-expanded="false" aria-controls="navOrders">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-bag"></i></span>
+							<span class="nav-link-text">Orders</span>
+						</div>
+					</a>
+					<div id="navOrders" class="collapse " data-bs-parent="#sideNavbar">
+						<ul class="nav flex-column">
+							<li class="nav-item" title="Active Order">
+								<a class="nav-link " href="{% url 'app2:order_list' %}">Active Order List</a>
+							</li>
+							<li class="nav-item" title="All Orders">
+								<a class="nav-link " href="{% url 'app2:active_order_list' %}">Delivered Ordered List</a>
+							</li>
+							
+						</ul>
+					</div>
+				</li>
+				{%if request.user.is_admin%}
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:DeliveryAgent' %}" title="DeliveryAgent">
+						<div class="d-flex align-items-people">
+							<span class="nav-link-icon"><i class="bi bi-customer"></i></span>
+							<span class="nav-link-text">DeliveryAgent</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:Wholeseller' %}" title="Wholeseller">
+						<div class="d-flex align-items-people">
+							<span class="nav-link-icon"><i class="bi bi-newspaper"></i></span>
+							<span class="nav-link-text">Wholeseller</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:User' %}" title="User">
+						<div class="d-flex align-items-people">
+							<span class="nav-link-icon"><i class="bi bi-people"></i></span>
+							<span class="nav-link-text">Customers</span>
+						</div>
+					</a>
+				</li>
+				{% comment %} <li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:ShippingDetails' %}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-people"></i></span>
+							<span class="nav-link-text">ShippingDetails</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:UserHome' %}">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-star"></i></span>
+							<span class="nav-link-text">UserHome</span>
+						</div>
+					</a>
+				</li> {% endcomment %}
+			
+
+
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:ContactDetail' %}"title="ContactDetail">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-shop"></i></span>
+							<span class="nav-link-text">About</span>
+						</div>
+					</a>
+				</li>
+				
+				<li class="nav-item">
+					<a class="nav-link " href="{% url 'app2:privacy_policy' %}"title="Privacy Policy">
+						<div class="d-flex align-items-center">
+							<span class="nav-link-icon"><i class="bi bi-star"></i></span>
+							<span class="nav-link-text">Privacy Policy</span>
+						</div>
+					</a>
+				</li>
+				{%endif%}
+			</ul>
+		</div>
+	</div>
+</nav>
+
+{% block body %}
+
+{% endblock%}
+
+
+
+<style>
+	#imageContainer {
+		max-width: 100%;
+		max-height: 80%;
+		border: 1px solid #ccc;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	#imagePreview {
+		max-width: 100%;
+		max-height: 100%;
+	}
+</style>
+<script>
+ function showPreview(input) {
+	 if (input.files && input.files[0]) {
+		 var reader = new FileReader();
+		 reader.onload = function(e) {
+			 document.getElementById('imagePreview').src = e.target.result;
+		 };
+		 reader.readAsDataURL(input.files[0]);
+	 }
+ }
+</script>
+
+
+
+<style>
+	/* Custom dialog styles */
+		.custom-dialog {
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.7);
+		z-index: 9999;
+		}
+
+		.dialog-content {
+		max-width: 400px;
+		padding: 20px;
+		background-color: #fff;
+		border-radius: 8px;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		text-align: center;
+		}
+
+		h3 {
+		font-size: 24px;
+		margin-bottom: 10px;
+		}
+
+		p {
+		font-size: 16px;
+		margin-bottom: 20px;
+		}
+
+		.dialog-buttons {
+		display: flex;
+		justify-content: center;
+		}
+
+		.btn {
+		margin: 0 5px;
+		padding: 10px 20px;
+		border-radius: 5px;
+		cursor: pointer;
+		}
+
+		.btn-primary {
+		background-color: #007bff;
+		color: #fff;
+		}
+
+		.btn-secondary {
+		background-color: #6c757d;
+		color: #fff;
+		}
+
+		    /* CSS for the modal */
+			.modal {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background-color: rgba(0, 0, 0, 0.7);
+				z-index: 9999;
+			}
+			
+			.modal-content1 {
+				max-height: 80%;
+				max-width: 80%;
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+			}
+			
+			.close-btn {
+				position: absolute;
+				top: 20px;
+				right: 20px;
+				font-size: 24px;
+				color: white;
+				cursor: pointer;
+			}
+
+		</style>
+
+<script type="text/javascript">
+$(document).ready(function(){
+// Activate tooltip
+$('[data-toggle="tooltip"]').tooltip();
+
+// Select/Deselect checkboxes
+var checkbox = $('table tbody input[type="checkbox"]');
+$("#selectAll").click(function(){
+	if(this.checked){
+		checkbox.each(function(){
+			this.checked = true;                        
+		});
+	} else{
+		checkbox.each(function(){
+			this.checked = false;                        
+		});
+	} 
+});
+checkbox.click(function(){
+	if(!this.checked){
+		$("#selectAll").prop("checked", false);
+	}
+});
+});
+</script>
+<script>
+// Get the modal and the modal image
+const modal = document.getElementById('imageModal');
+const modalImage = document.getElementById('modalImage');
+
+// Function to open the modal and display the clicked image
+function openModal(imageSource) {
+modal.style.display = 'block';
+modalImage.src = imageSource;
+}
+
+// Function to close the modal
+function closeModal() {
+modal.style.display = 'none';
+}
+
+// Attach click event listeners to all thumbnail images
+const thumbnails = document.querySelectorAll('.thumbnail');
+thumbnails.forEach(thumbnail => {
+thumbnail.addEventListener('click', function() {
+	openModal(this.src);
+});
+});
+
+</script>
+  <!-- Libs JS -->
+<!-- <script src="{% static 'app2/assets/libs/jquery/dist/jquery.min.js'%}"></script> -->
+<script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+<script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+
+<!-- Theme JS -->
+<script src="{% static 'app2/assets/js/theme.min.js'%}"></script>
+
+      <script src="{% static 'app2/assets/libs/apexcharts/dist/apexcharts.min.js'%}"></script>
+      <script src="{% static 'app2/assets/js/vendors/chart.js'%}"></script>
+
+
+
+
+      <script src="{% static 'app2/assets/libs/flatpickr/dist/flatpickr.min.js'%}"></script>
+      <!-- Libs JS -->
+ <!-- <script src="{% static 'app2/assets/libs/jquery/dist/jquery.min.js'%}"></script> -->
+ <script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+ <script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+ 
+ <!-- Theme JS -->
+ <script src="{% static 'app2/assets/js/theme.min.js'%}"></script>
+ 
+      <script src="{% static 'app2/assets/libs/quill/dist/quill.min.js'%}"></script>
+      <script src="{% static 'app2/assets/js/vendors/editor.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/dropzone/dist/min/dropzone.min.js'%}"></script>
+
+
+
+	  <script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+   </body>
+</html>

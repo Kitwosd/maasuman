@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- Required meta tags -->
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+      <meta content="Codescandy" name="author" />
+      <title>Maasuman |login</title>
+      <!-- Favicon icon-->
+      <link rel="shortcut icon" type="image/x-icon" href="{% static 'app2/assets/images/favicon/favicon.ico'%}" />
+
+      <!-- Libs CSS -->
+      <link href="{% static 'app2/assets/libs/bootstrap-icons/font/bootstrap-icons.min.css'%}" rel="stylesheet" />
+      <link href="{% static 'app2/assets/libs/feather-webfont/dist/feather-icons.css'%}" rel="stylesheet" />
+      <link href="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.css'%}" rel="stylesheet" />
+
+      <!-- Theme CSS -->
+      <link rel="stylesheet" href="{% static 'app2/assets/css/theme.min.css'%}" />
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+      <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag() {
+            dataLayer.push(arguments);
+         }
+         gtag("js", new Date());
+
+         gtag("config", "G-M8S4MT3EYG");
+      </script>
+   </head>
+
+   <body>
+      <!-- navigation -->
+      <!--<div class="border-bottom shadow-sm">-->
+      <!--   <nav class="navbar navbar-light py-2">-->
+      <!--      <div class="container justify-content-center justify-content-lg-between">-->
+      <!--         <a class="navbar-brand" href="{% static 'app2/index.html'%}">-->
+      <!--            <img src="{% static 'app2/assets/images/logo/Masuman-logo.svg'%}" alt="" class="d-inline-block align-text-top" />-->
+      <!--         </a>-->
+          
+      <!--      </div>-->
+      <!--   </nav>-->
+      <!--</div>-->
+        <br>
+        <br>
+        <br>
+      <main>
+         <!-- section -->
+         <section class="my-lg-14 my-8">
+            <div class="container">
+               <!-- row -->
+               <div class="row justify-content-center align-items-center">
+             
+                  <!-- col -->
+                  <div class="col-12 col-md-6 offset-lg-1 col-lg-4 order-lg-2 order-1">
+                     <div class="mb-lg-9 mb-5">
+                        <h1 class="mb-1 h2 fw-bold">Sign in to Maasuman</h1>
+                        <p>Welcome back to Maasuman! Enter your email and password to get started.</p>
+                     </div>
+
+
+                        <form method="post" action="{% url 'app2:login' %}">
+                            {% csrf_token %}
+                            {% if messages %}
+                            {% for msg in messages %}
+                                <div class="alert alert-{{ msg.tags }} alert-dismissible text-bg-{{ msg.tags }} border-0 fade show" role="alert">
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    <strong>{% if msg.tags == 'success' %}Success{% elif msg.tags == 'warning' %}Warning{% endif %} - </strong>{{ msg.message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="row g-3">
+                           <!-- row -->
+
+                           <div class="col-12">
+                              <!-- input -->
+                              <label for="formSigninEmail" class="form-label visually-hidden">Email address</label>
+                              <input type="email"  id="formSigninEmail" placeholder="Email" class="form-control" type="email" id="emailaddress" name="useremail" required>
+                           </div>
+                           <div class="col-12">
+                              <!-- input -->
+                              <div class="password-field position-relative">
+                                 <label for="formSigninPassword" class="form-label visually-hidden">Password</label>
+                                 <div class="password-field position-relative">
+                                    <input type="password" class="form-control fakePassword"  id="password" name="password" required class="bi bi-eye-slash passwordToggler" id="formSigninPassword" placeholder="*****"  />
+                                    <span><i ></i></span>
+                                    <div class="invalid-feedback">Please enter password.</div>
+                                 </div>
+                              </div>
+                           </div>
+                       
+                           <div class="col-12 d-grid"><button type="submit" class="btn btn-primary">Log In</button></div>
+                       
+                        </div>
+                     </form>
+                  </div>
+               </div>
+            </div>
+         </section>
+      </main>
+
+ 
+      <!-- Javascript-->
+      <!-- Libs JS -->
+      <!-- <script src="{% static 'app2/assets/libs/jquery/dist/jquery.min.js'%}"></script> -->
+      <script src="{% static 'app2/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js'%}"></script>
+      <script src="{% static 'app2/assets/libs/simplebar/dist/simplebar.min.js'%}"></script>
+
+      <!-- Theme JS -->
+      <script src="{% static 'app2/assets/js/theme.min.js'%}"></script>
+
+      <script src="{% static 'app2/assets/js/vendors/password.js'%}"></script>
+      <script src="{% static 'app2/assets/js/vendors/validation.js'%}"></script>
+   </body>
+</html>

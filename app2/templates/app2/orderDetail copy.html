@@ -1,0 +1,204 @@
+
+       
+       {% extends "app2/base.html" %}
+       {%load static%}
+       {% block title %}
+        OrderDetails 
+       {% endblock%}
+       
+       
+       {% block body%}
+       <!-- main wrapper -->
+         <main class="main-content-wrapper">
+            <div class="container">
+               <!-- row -->
+               <div class="row mb-8">
+                  <div class="col-md-12">
+                     <div class="d-md-flex justify-content-between align-items-center">
+                        <!-- page header -->
+                        <div>
+                           <h2 class="page-title">Order Details</h2>
+                           <!-- breacrumb -->
+                      
+                        </div>
+                        <div>
+                           <a href="{% url 'app2:order_list' %}" class="btn btn-light">Back to Order List</a>
+                        </div>
+                     </div>
+                  </div>
+             </div>
+               <!-- row -->
+
+               
+               
+               <div class="row">
+                  
+                  <div class="col-xl-12 col-12 mb-5">
+                     <!-- card -->
+                     <div class="card h-100 card-lg">
+                      
+                        <!-- card body -->
+                        <div class="card-body p-0">
+                           <h2 style="padding-left: 25px;" >Order By</h2>
+
+                     
+                                       <!-- table responsive -->
+                                       <div class="table-responsive">
+                                          <table class="table table-centered table-hover text-nowrap table-borderless mb-0 table-with-checkbox">
+                                             <thead class="bg-light">
+                                                <tr>
+                                               
+                                                   <th colspan="2">Name</th>
+                                                   {% comment %} <th>FullName</th> {% endcomment %}
+                                                   <th colspan="2">Email</th>
+
+                                                   <th colspan="2">Phone</th>
+                                                  
+                                                </tr>
+                                             </thead>
+                                             <tbody>
+                                                <tr>
+                                                  
+                          
+            
+                                                    <td colspan="2">{{order.user}}</td>
+                                                    <td colspan="2">{{order.user.email}}</td>
+
+                                                       <td colspan="2">{{order.user.phone_No}}</td>
+                                               
+
+                                                </tr>
+                                      
+                                             </tbody>
+                                            
+            
+            
+                                          </table>
+                                       </div>
+                                    </div>
+                                 
+                                  
+                                    
+                                 </div>
+                              </div>
+                           </div>
+
+
+                              
+               <div class="row">
+                  
+                  <div class="col-xl-12 col-12 mb-5">
+                     <!-- card -->
+                     <div class="card h-100 card-lg">
+                      
+                        <!-- card body -->
+                        <div class="card-body p-0">
+                           <h2 style="padding-left: 25px;">Order Items</h2>
+
+                           <!-- table responsive -->
+                           <div class="table-responsive">
+                              <table class="table table-centered table-hover text-nowrap table-borderless mb-0 table-with-checkbox">
+                                 <thead class="bg-light">
+                               
+
+                                    <tr class="tm_border_top">
+                                      <th >S.N</th>
+                  
+                                      <th >Item</th>
+                                      <th >Price</th>
+                                      <th >Quantity</th>
+                  
+                  
+                                      <th>Total</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {% for item in order.items.all %}
+                                    <tr>
+                                      <td >{{forloop.counter}}</td>
+                  
+                                      <td >{{item.product}}</td>
+                                      <td >{{item.order.itemsPrice}}</td>
+                                      <td >{{item.quantity}}</td>
+                                    
+                  
+                                      <td >Rs{{order.totalPrice}}</td>
+                                    </tr>
+                                    {%endfor%}
+                                  
+                                  </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     
+                      
+                        
+                     </div>
+                  </div>
+               </div>
+
+
+               <div class="row">
+                  <div class="col-xl-12 col-12 mb-5">
+                     <!-- card -->
+                     <div class="card h-100 card-lg">
+                      
+                        <!-- card body -->
+                        <div class="card-body p-0">
+                           <h2 style="padding-left: 25px;">Shipping Detail</h2>
+
+                           <!-- table responsive -->
+                           <div class="table-responsive">
+                              <table class="table table-centered table-hover text-nowrap table-borderless mb-0 table-with-checkbox">
+                                 <thead class="bg-light">
+                                    <tr>
+                                   
+                                       <th>Order</th>
+                                       <th>FullName</th>
+                                       <th>Location</th>
+                                       <th>Landmark</th>
+                                       <th>Phone</th>
+                                       <th>AlternativeNumber</th>
+                                      
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                              
+                                    <tr>
+                                      
+              
+
+                                       <td>{{Shipping.order}}</td>
+
+                                       <td>{{Shipping.fullname}}</td>
+                                   
+                                       <td>{{Shipping.location}}</td>
+                                       
+                                       <td>{{Shipping.landmark}}</td>
+                                       <td>{{Shipping.phoneNumber}}</td>
+                                       <td>{{Shipping.alternativeNo}}</td>
+
+  
+                                    </tr>
+                                  
+                          
+                                 </tbody>
+                                
+
+
+                              </table>
+                           </div>
+                        </div>
+                     
+                      
+                        
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </main>
+      </div>
+   
+
+
+{%endblock%}

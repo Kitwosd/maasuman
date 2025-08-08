@@ -1,0 +1,154 @@
+from django.db import models
+from django.utils import timezone
+from django.core.validators import RegexValidator
+from account.models import User
+from app.models import Product
+import uuid
+import random
+
+
+phone_validator = RegexValidator(
+    r'\d{3}?-?\d{3}?-?\d{4}', 'Only ten numbers and dashes allowed.')
+
+
+class PaymentMetod(models.Model):
+    payment_method_name = models.CharField(max_length=150)
+    qr_code = models.ImageField(upload_to='qr/', null= True, blank=True)
+
+    class Meta:
+        ordering =['-id']
+
+    def __str__(self):
+        return self.payment_method_name
+
+
+class DeliveryAgent(models.Model):
+    name= models.CharField(max_length=150)
+    email = models.EmailField()
+    phone = models.PositiveIntegerField()
+    address = models.CharField(max_length=150)
+
+    def __str__(self):
+        return self.name
+    
+
+
+class Order(models.Model):
+    ORDER_STATUS_CHOICES = [('pending', 'Pending'),
+                            ('accept','Accept'),
+                            ('on_delivery', 'On Delivery'), 
+                            ('delivered', 'Delivered')
+                            ]
+
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True,
+                                 limit_choices_to={'is_user': True},related_name = 'orders')
+    payment_method = models.ForeignKey(PaymentMetod, on_delete = models.SET_NULL, null =True, blank =True, related_name ='payment_methods')
+    order_status = models.CharField(max_length = 50, choices = ORDER_STATUS_CHOICES, default="pending")
+    itemsPrice= models.FloatField(null=True, blank=True)
+    shippingPrice = models.FloatField(null=True, blank=True)
+    taxPrice = models.FloatField(null=True, blank=True)
+    totalPrice = models.FloatField(null=True, blank=True)
+    message = models.TextField(null=True, blank=True)
+    created = models.DateTimeField(auto_now_add = True)
+    updated = models.DateTimeField(auto_now = True)
+    agent = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True,
+                                 limit_choices_to={'is_delivery_agent': True})
+    
+
+    def __str__(self):
+        return f"Order {self.id} - {self.user}"
+    
+    def get_total_cost(self):
+        return sum([item.get_cost() for item in self.items.all()])
+        
+class OrderPaymentSlip(models.Model):
+    orderId = models.OneToOneField(Order,on_delete= models.CASCADE, related_name="orderPaymentslip")
+    payment_slip = models.ImageField(upload_to='payment_slip/')
+
+    def __str__(self):
+        return f"order {self.orderId}"
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete = models.CASCADE, related_name = 'items',  null=True, blank=True)
+    product = models.ForeignKey(Product, on_delete = models.CASCADE, related_name="productdetails")
+    quantity = models.PositiveIntegerField(default = 1)
+    ordered_date = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"{self.id}"
+    
+    def get_cost(self):
+        return self.product.current_price * self.quantity
+    
+    class Meta:
+        ordering = ('-ordered_date',)
+
+
+
+
+class ShippingDetails(models.Model):
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, null=True, blank=True, related_name='shipping_details')
+    fullname = models.CharField(max_length=150, null=True, blank=True,)
+    location= models.CharField(max_length=150,null=True, blank=True,)
+    landmark= models.CharField(max_length=150, null=True, blank=True,)
+    phoneNumber = models.CharField(max_length=150, null=True, blank=True,)
+    alternativeNo= models.CharField(max_length=150, null=True, blank=True,)
+    
+
+
+    def __str__(self):
+        return f"Shipping Details for Order {self.order.id}"
+
+
+
+
+
+
+
+class CustomerOrder(models.Model):
+    PAYMENT_CHOICES = [('credit', 'Credit'),('cod', 'Cash on Delivery')]
+
+    ORDER_STATUS_CHOICES = [('unverified', 'Unverified'),
+                            ('verified','Verified'),
+                            ('on_delivery', 'On Delivery'), 
+                            ('delivered', 'Delivered')
+                            ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='user')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='products')
+    quantity = models.IntegerField()
+    payment_method = models.CharField(max_length = 50, choices = PAYMENT_CHOICES)
+    order_status = models.CharField(max_length = 50, choices = ORDER_STATUS_CHOICES)
+    orderAt= models.DateTimeField(auto_now=True)
+    updatedAt= models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Order {self.id} "
+    
+    def get_cost(self):
+        return self.product.current_price * self.quantity
+
+
+    def get_total_cost(self):
+        return sum([item.get_cost() for item in self.items.all()])
+    
+    
+    class Meta:
+        ordering = ('-orderAt',)
+
+
+
+class UserHome(models.Model):
+    user= models.ForeignKey(User, on_delete=models.CASCADE, related_name='userhome', null=True, blank=True)
+    fullName = models.CharField(max_length=150)
+    location= models.CharField(max_length=150)
+    landMark= models.CharField(max_length=150)
+    phoneNo = models.CharField(max_length=150)
+    altPhoneNo= models.CharField(max_length=150)
+
+
+    class Meta:
+        ordering = ['-id',]
+
+    def __str__(self):
+        return str(self.user) +self.fullName
